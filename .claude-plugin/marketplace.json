@@ -2,5 +2,5 @@
   "name": "osos-dot-bookmarks",
   "description": "Bookmarks: save key moments in long Claude chats and find them again.",
   "owner": { "name": "osos-dot" },
-  "plugins": [{ "name": "bookmarks", "source": "./", "description": "Save key moments in long Claude chats with a title, folder and exact quote, and find them again." }]
+  "plugins": [{ "name": "bookmarks", "source": "./plugins/bookmarks", "description": "Save key moments in long Claude chats with a title, folder and exact quote, and find them again." }]
 }

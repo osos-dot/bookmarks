@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>⭐ Bookmarks</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='10' fill='%231B5E5A'/%3E%3Cpath d='M15 10h18v28l-9-6-9 6z' fill='%23fff'/%3E%3Crect x='15' y='17' width='18' height='3.5' fill='%23F5C518'/%3E%3C/svg%3E">
@@ -104,6 +109,8 @@ form .full{grid-column:1/-1}
 .kb details>div p{margin:0 0 8px}
 @media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-12px;transform:translateX(-50%)}.pick{grid-template-columns:minmax(0,1fr)}}
 </style>
+</head>
+<body>
 <style>
 /* Theme: light only */
 :root{--bg:#f2f5f4;--card:#ffffff;--ink:#10221f;--mute:#4f6461;--line:#d3dedb;--acc:#1B5E5A;--onacc:#ffffff;--soft:#e2efed;--accsoft:var(--soft);--hl:#fbf1c9;--yel:#F5C518}
@@ -206,7 +213,7 @@ form .acts{margin-left:0}
       <thead><tr><th>Type this in a chat</th><th>What happens</th></tr></thead>
       <tbody>
         <tr><td><code>bookmark this</code></td><td>Saves the last real message. Add words for a title hint: <code>bookmark this pricing call</code>.</td></tr>
-        <tr><td><code>*</code></td><td>Lists all bookmarks, numbered, by folder.</td></tr>
+        <tr><td><code>*</code> · <code>show my bookmarks</code></td><td>Lists all bookmarks, numbered, by folder.</td></tr>
         <tr><td><code>go to &lt;words&gt;</code> · <code>* &lt;words&gt;</code></td><td>Finds the bookmark and gives you its link and quote.</td></tr>
         <tr><td><code>move to &lt;folder&gt;</code> · <code>rename &lt;x&gt;</code></td><td>Fixes the bookmark you just saved.</td></tr>
         <tr><td><code>/bookmarks</code></td><td>Opens the side pane in Claude Code.</td></tr>
@@ -244,9 +251,9 @@ form .acts{margin-left:0}
 
       <h3>Setup and fixes</h3>
       <details><summary>This page says "Offline"</summary><div><p>Open it on claude.ai while signed in. Bookmarks are stored in this page's own storage, which only loads there.</p></div></details>
-      <details><summary>The side pane is empty or out of date</summary><div><p>Press Refresh in the pane, or type <code>/bookmarks</code>. If it says "Not set up yet", type <code>bookmark this</code> once.</p></div></details>
-      <details><summary>Claude says the Artifact tool isn't available</summary><div><p>Saving needs Claude's Artifact tools. In Claude Code, sign in with a claude.ai account (<code>/login</code>).</p></div></details>
-      <details><summary>Where is my setting stored?</summary><div><p>Claude keeps the link to this page in <code>~/.claude/bookmarks.json</code>. If you delete that file, the next save finds your page again.</p></div></details>
+      <details><summary>The side pane is empty or out of date (Claude Code only)</summary><div><p>Press Refresh in the pane, or type <code>/bookmarks</code>. If it says "Not set up yet", type <code>bookmark this</code> once.</p></div></details>
+      <details><summary>Claude says it can't make or save to the page</summary><div><p>Saving needs a paid Claude plan. In a Claude chat, also turn on code execution and file creation in Settings, Capabilities. In Claude Code, sign in with a claude.ai account (<code>/login</code>).</p></div></details>
+      <details><summary>Where is my setting stored?</summary><div><p>In Claude chats there is none: Claude finds this page by its title, so keep the title starting with ⭐ Bookmarks. Claude Code also keeps the link in <code>~/.claude/bookmarks.json</code>. If you delete that file, the next save finds your page again.</p></div></details>
 
       <h3>Privacy</h3>
       <details><summary>Who can see my bookmarks?</summary><div><p>This page is private to you unless you share it from its Share menu. The maker can't see your bookmarks and gets no usage data from the plugin.</p></div></details>
@@ -429,3 +436,5 @@ kbq.addEventListener("input", () => {
 });
 }
 </script>
+</body>
+</html>

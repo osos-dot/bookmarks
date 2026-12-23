@@ -1,6 +1,6 @@
 # Bookmarks
 
-Save key moments in long Claude chats and find them again.
+Save key moments in long Claude chats and find them again. Works with **Claude chats** (claude.ai and the desktop app) and **Claude Code**.
 
 Type `bookmark this` in a chat. Claude writes a title, a folder, a short takeaway and an exact quote, and saves them to a private bookmarks page in your own Claude account.
 
@@ -11,7 +11,7 @@ Three example prompts:
 1. **Save a decision.** After Claude answers something you want to keep, type:
    `bookmark this pricing decision`
 2. **See everything you saved.** Type:
-   `*`
+   `show my bookmarks` (or just `*`)
 3. **Go back to one.** Type:
    `go to pricing`
    Claude gives you the chat link and the exact words to search for.
@@ -20,13 +20,39 @@ After saving, you can also say `move to <folder>` or `rename <new title>`. In Cl
 
 ## Install
 
-In Claude Code:
+### In Claude chats (no coding, no terminal)
+
+You need a paid Claude plan. Add it on the website or in the desktop app.
+
+1. Open [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
+2. Click **Add**, then **Add marketplace**.
+3. Where it asks for a repository, paste `osos-dot/bookmarks` and confirm.
+4. Find **Bookmarks** in the plugin list, open it and click **Add**.
+5. Start a **new** chat and ask Claude anything.
+6. Type `bookmark this`. The first time, Claude creates your private bookmarks page. If it asks for permission, allow it.
+
+Then try `show my bookmarks`, and `go to` plus a word from the title.
+
+| If this happens | Do this |
+|---|---|
+| Nothing special happens when you type `bookmark this` | Type `/`, choose **bookmark** from the Bookmarks plugin, and send |
+| Claude says it can't make or save to the page | Turn on code execution and file creation in **Settings > Capabilities**, then start a new chat |
+| Claude asks for the chat's address | Copy it from your browser's address bar and paste it. Claude often can't see it by itself |
+| "Marketplace sync failed" | Check the spelling of `osos-dot/bookmarks`. Still failing? Tell us in [Issues](https://github.com/osos-dot/bookmarks/issues) |
+
+### In Claude Code
+
+If you already added Bookmarks to your Claude account above, skip this: Claude Code picks it up the next time you start it.
+
+Otherwise, inside Claude Code, type:
 
 ```
 /plugin install bookmarks --marketplace osos-dot/bookmarks
 ```
 
-You need Claude Code 2.1.287 or later, signed in with a claude.ai account (`/login`). The bookmarks page needs Claude's Artifact tools.
+You need Claude Code 2.1.287 or later (`claude --version`), signed in with a claude.ai account on a paid plan (`/login`). Older versions than 2.1.339 ask you to confirm and choose a scope: pick **Install for you (user scope)**. If it says to reload, type `/reload-plugins`.
+
+You also get a side pane with your list. Open it with `/bookmarks`.
 
 ## How you get back to a message
 
@@ -40,7 +66,7 @@ The plugin does not scroll to the message for you, because it never opens or rea
 
 - **On your first save**, Claude creates a bookmarks page (a Claude artifact) in your account and pins it to your sidebar. If you already have one, it uses that.
 - **On each save**, it writes the title, folder, takeaway, quote, chat link, project name and time to that page. It takes them from the current conversation only.
-- **On your computer**, it keeps one small file, `~/.claude/bookmarks.json`, with the link to your page.
+- **On your computer, in Claude Code only**, it keeps one small file, `~/.claude/bookmarks.json`, with the link to your page.
 - **In Claude Code**, the side pane opens when a session starts. It reads your bookmarks page then and after each reply, to keep the list current.
 - **The page** loads its fonts from Google Fonts, so your browser contacts Google when you open it.
 - **Nothing goes to the maker.** There is no tracking and no analytics in the plugin.
@@ -49,7 +75,7 @@ See [PRIVACY.md](PRIVACY.md).
 
 ## Remove it
 
-Uninstall the plugin with `/plugin`. To delete your data, delete the bookmarks page in claude.ai and the file `~/.claude/bookmarks.json`.
+In Claude chats, remove Bookmarks on the Plugins page. In Claude Code, use `/plugin`. To delete your data, delete the bookmarks page in claude.ai and, if you used Claude Code, the file `~/.claude/bookmarks.json`.
 
 ## Support
 
