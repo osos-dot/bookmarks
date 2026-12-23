@@ -1,0 +1,431 @@
+<title>⭐ Bookmarks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='10' fill='%231B5E5A'/%3E%3Cpath d='M15 10h18v28l-9-6-9 6z' fill='%23fff'/%3E%3Crect x='15' y='17' width='18' height='3.5' fill='%23F5C518'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f5f4f2;--card:#fff;--ink:#2b2a28;--mute:#6f6c67;--line:#e3e0dc;--acc:#b8452e;--accsoft:#f7ebe7;--soft:#f1efec}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+h1{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0;font-weight:600}
+h1 span{color:var(--acc)}
+.sub{color:var(--mute);margin:6px 0 0;font-size:15px}
+.count{font-size:15px;color:var(--mute);white-space:nowrap}
+.grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.rail{position:sticky;top:16px;display:flex;flex-direction:column;gap:2px}
+.rail button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:8px;font-size:15px}
+.rail button:hover{background:color-mix(in srgb,var(--card) 60%,transparent)}
+.rail button[aria-pressed=true]{background:var(--card);font-weight:500;box-shadow:inset 2px 0 0 var(--acc)}
+.rail button:focus-visible{outline:2px solid var(--acc)}
+.rail small{color:var(--mute);font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:64px}
+#q{flex:1 1 260px}
+.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 14px;cursor:pointer;min-height:44px;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:500}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--mute)}
+.star{all:unset;cursor:pointer;margin-left:auto;font-size:22px;line-height:1;padding:4px 6px;border-radius:6px;color:var(--mute)}
+.star[aria-pressed=true]{color:#f5a623}.star:hover{background:var(--soft)}.star:focus-visible{outline:2px solid var(--acc)}
+.card.starred{border-color:#f5c66b}
+.tag{background:var(--soft);color:var(--mute);border-radius:99px;padding:2px 10px}
+.card h3{font-size:17px;line-height:1.3;margin:8px 0 4px;font-weight:600}
+.take{margin:0 0 10px;color:var(--mute);font-size:15px}
+.note{margin:0 0 10px;padding:8px 12px;border-radius:6px;background:var(--soft);white-space:pre-wrap;font-size:15px}
+.note b{font-size:12px;font-weight:500;color:var(--mute)}
+.noteedit{display:grid;gap:6px;margin:0 0 10px}.noteedit textarea{min-height:70px}
+.quote{font:13px/1.5 "Space Mono",ui-monospace,monospace;color:var(--mute);border-left:2px solid var(--line);padding:2px 12px;overflow-wrap:anywhere;margin:0 0 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts a{text-decoration:none;display:inline-flex;align-items:center}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:28px;text-align:center;color:var(--mute)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+form label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+form .full{grid-column:1/-1}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px}
+.help{font-size:14px;color:var(--mute);margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+.help code{font-family:"Space Mono",monospace;font-size:13px}
+.railbox{position:sticky;top:16px;display:grid;gap:8px}
+.rail{position:static}
+.rail button.drop{outline:2px dashed var(--acc)}
+.railtools{display:flex;flex-wrap:wrap;gap:6px}
+.railtools input{padding:8px 10px}
+.card[draggable=true]{cursor:grab}
+.card.dropline{box-shadow:0 -3px 0 var(--acc)}
+.more{position:relative}.more>summary{list-style:none;cursor:pointer}.more>summary::-webkit-details-marker{display:none}
+.menu{position:absolute;right:0;top:calc(100% + 4px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:6px;min-width:200px;box-shadow:0 8px 24px rgb(0 0 0/.18)}
+.menu .row{display:flex;gap:6px}.menu .btn{width:100%;text-align:left}.menu .row .btn{width:auto;flex:1;text-align:center}
+.card .move{padding:6px 8px;font-size:14px;min-height:36px}
+.acts{align-items:center}.acts .more{margin-left:auto}
+.btn:disabled{opacity:.4;cursor:default}
+@media(max-width:760px){.railbox{position:static}.grid{grid-template-columns:minmax(0,1fr)}.rail{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}.rail button{white-space:nowrap;background:var(--card);border:1px solid var(--line)}.rail button[aria-pressed=true]{box-shadow:none;border-color:var(--acc)}form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--mute)}}
+/* Tabs: Bookmarks · Getting started · Knowledge base */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 22px;overflow-x:auto}
+.tabs a{padding:10px 14px;color:var(--mute);text-decoration:none;font-size:15px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);font-weight:500;border-bottom-color:var(--acc)}
+.doc{max-width:860px}
+.doc h2{font-size:20px;line-height:1.25;margin:34px 0 10px;font-weight:600}
+.doc h2:first-child{margin-top:0}
+.doc p{margin:0 0 12px}
+.doc code,.kb code{font:13px "Space Mono",ui-monospace,monospace;background:var(--soft);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.tldr{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:12px 16px;margin:0 0 20px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 8px;padding:0;list-style:none;counter-reset:s}
+.flow li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;counter-increment:s}
+.flow li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;font-weight:600;margin-bottom:6px}
+.flow li b{display:block;font-size:15px}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:14px;background:var(--bg);line-height:1}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 8px}
+.pick .card{margin:0}
+.pick h3{margin:0 0 6px;font-size:17px}
+.pick ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+.steps{margin:0 0 12px;padding-left:22px}
+.steps li{margin-bottom:8px}
+.cmd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0}
+.cmd code{flex:1 1 220px;background:none;padding:0}
+.flag{display:inline-block;font-size:12px;font-weight:500;border-radius:99px;padding:1px 8px;background:#fff4d6;color:#7a5200;border:1px solid #f5c66b;white-space:nowrap}
+.ok{background:#e6f4ea;color:#1e6b34;border-color:#a8d8b4}
+.tbl{overflow-x:auto;margin:0 0 12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:500;color:var(--mute);font-size:14px}
+.kbtools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.kbtools input{flex:1 1 260px}
+.kb h3{font-size:14px;font-weight:500;color:var(--mute);margin:22px 0 8px}
+.kb details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.kb summary{cursor:pointer;padding:12px 16px;font-weight:500;list-style-position:inside}
+.kb details>div{padding:0 16px 14px;font-size:15px}
+.kb details>div p{margin:0 0 8px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-12px;transform:translateX(-50%)}.pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+/* Theme: light only */
+:root{--bg:#f2f5f4;--card:#ffffff;--ink:#10221f;--mute:#4f6461;--line:#d3dedb;--acc:#1B5E5A;--onacc:#ffffff;--soft:#e2efed;--accsoft:var(--soft);--hl:#fbf1c9;--yel:#F5C518}
+body{font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{border-width:1.5px;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{color:var(--onacc);font-weight:600}
+input,textarea,select{border-width:1.5px}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:44px;height:44px;flex:none}
+.name{font:700 22px/1.1 Inter,sans-serif;letter-spacing:-.01em;margin:0}
+.tagline{font:400 12.5px "Space Mono",monospace;color:var(--mute);margin:3px 0 0}
+.foot{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;border-top:1.5px solid var(--line);margin-top:28px;padding-top:14px;font:12px "Space Mono",monospace;color:var(--mute)}
+.tabs{border-bottom:1.5px solid var(--line)}
+.tabs a{font-weight:600;font-size:14px;border-bottom-width:3px}
+.tabs a[aria-current=page]{font-weight:600}
+.rail button{font-weight:500}
+.rail button[aria-pressed=true]{background:var(--soft);color:var(--acc);font-weight:700;box-shadow:none}
+.rail small{font:12px "Space Mono",monospace;color:inherit;opacity:.8}
+.card{border-width:1.5px;padding:15px 18px;margin-bottom:12px}
+.card.starred{border-color:var(--yel)}
+.star[aria-pressed=true]{color:var(--yel)}
+.meta{font:12px "Space Mono",monospace;gap:6px 8px}
+.tag{background:var(--soft);color:var(--acc);font-weight:700;border-radius:5px;padding:0 7px}
+.time{background:var(--hl);color:var(--ink);border-radius:5px;padding:0 7px}
+.card h3{font:400 25px/1.05 "Bebas Neue","Arial Narrow",sans-serif;letter-spacing:.01em;margin:8px 0 3px}
+.take{font-size:14px;line-height:1.45;margin:0 0 8px}
+.note{padding:5px 10px;margin:0 0 8px;font-size:13.5px;background:var(--bg)}
+.note b{font:700 11px "Space Mono",monospace;color:var(--mute);margin-right:6px}
+.qrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.quote{flex:1 1 220px;font:13px/1.5 "Space Mono",monospace;color:var(--ink);border:0;padding:0;margin:0}
+.quote span{background:var(--hl);box-shadow:inset 0 -3px 0 var(--yel);padding:1px 3px}
+.acts{gap:6px;margin-left:auto}
+form .acts{margin-left:0}
+.card .btn.sm{min-height:32px;padding:4px 12px;font-size:13.5px}
+.acts .more{margin-left:0}
+.menu{border-width:1.5px;box-shadow:0 8px 24px rgb(16 34 31/.14)}
+.help{border-top:0;margin-top:16px}
+.tldr{border:1.5px solid var(--line);background:var(--soft)}
+.flow li{border-width:1.5px}
+.doc h2{font:400 30px/1.05 "Bebas Neue","Arial Narrow",sans-serif;letter-spacing:.01em}
+.kb h3{font:700 11px "Space Mono",monospace;color:var(--mute);text-transform:uppercase}
+.kb details,.cmd{border-width:1.5px}
+.count{font:12px "Space Mono",monospace}
+@media(max-width:760px){.rail button[aria-pressed=true]{border-color:var(--acc)}.acts{margin-left:0}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="10" fill="#1B5E5A"/><path d="M15 10h18v28l-9-6-9 6z" fill="#fff"/><rect x="15" y="17" width="18" height="3.5" fill="#F5C518"/></svg><div><h1 class="name">Bookmarks</h1><p class="tagline">Mark it. Find it.</p></div></div>
+    <div class="count" id="count">Loading…</div>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Page sections">
+    <a href="#bookmarks" data-v="bookmarks">Bookmarks</a>
+    <a href="#start" data-v="start">Getting started</a>
+    <a href="#kb" data-v="kb">Knowledge base</a>
+  </nav>
+  <div class="grid" id="v-bookmarks">
+    <div class="railbox">
+      <nav class="rail" id="rail" aria-label="Folders"></nav>
+      <div class="railtools" id="railtools"></div>
+    </div>
+    <main>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search title, takeaway, quote, project…" aria-label="Search bookmarks">
+        <button class="btn pri" id="addBtn" type="button">+ Add bookmark</button>
+      </div>
+      <form id="form" hidden>
+        <label class="full">Title<input id="f_title" required maxlength="140"></label>
+        <label>Folder (subject)<input id="f_folder" list="folders" placeholder="e.g. Pricing"></label>
+        <label>Project<input id="f_project" placeholder="e.g. Website"></label>
+        <label class="full">Takeaway: what was said or decided<textarea id="f_take" maxlength="400"></textarea></label>
+        <label class="full">Note: your own thoughts (optional)<textarea id="f_note" maxlength="2000"></textarea></label>
+        <label class="full">Exact quote (a few words, used to find the message)<input id="f_quote" maxlength="200"></label>
+        <label class="full">Chat link (https)<input id="f_link" type="url" placeholder="https://claude.ai/..."></label>
+        <div class="acts full"><button class="btn pri" type="submit">Save</button><button class="btn" type="button" id="cancel">Cancel</button></div>
+      </form>
+      <datalist id="folders"></datalist>
+      <div id="list"></div>
+      <p class="help">Save: type <code>bookmark this</code> in a chat. Find: <code>go to &lt;words&gt;</code> or <code>* &lt;words&gt;</code>. List: <code>*</code>. <b>Open chat</b> copies the quote and opens the chat: press Cmd+F (Ctrl+F on Windows), then paste.</p>
+      <p class="foot"><span>Bookmarks</span><span>Independent tool · Not affiliated with Anthropic</span></p>
+    </main>
+  </div>
+
+  <section class="doc" id="v-start" hidden>
+    <p class="tldr"><b>In short:</b> type <code>bookmark this</code> in a chat and Claude saves the moment here. Type <code>go to &lt;words&gt;</code> to get the chat link and the exact words to search for.</p>
+
+    <h2>The whole flow</h2>
+    <ol class="flow">
+      <li><b>First save</b><code>bookmark this</code> creates and pins this page</li>
+      <li><b>Keep saving</b>Claude writes title, folder, takeaway and quote</li>
+      <li><b>Find</b>Type <code>*</code> in a chat, or search this page</li>
+      <li><b>Open</b>Open the chat from the bookmark's link</li>
+      <li><b>Search</b>Paste the quote into find to reach the message</li>
+    </ol>
+
+    <h2>Commands</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Type this in a chat</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td><code>bookmark this</code></td><td>Saves the last real message. Add words for a title hint: <code>bookmark this pricing call</code>.</td></tr>
+        <tr><td><code>*</code></td><td>Lists all bookmarks, numbered, by folder.</td></tr>
+        <tr><td><code>go to &lt;words&gt;</code> · <code>* &lt;words&gt;</code></td><td>Finds the bookmark and gives you its link and quote.</td></tr>
+        <tr><td><code>move to &lt;folder&gt;</code> · <code>rename &lt;x&gt;</code></td><td>Fixes the bookmark you just saved.</td></tr>
+        <tr><td><code>/bookmarks</code></td><td>Opens the side pane in Claude Code.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Get back to a message</h2>
+    <ol class="steps">
+      <li>Press <b>Open chat</b> on a bookmark. The quote is copied for you.</li>
+      <li>In the chat, press <code>Cmd+F</code> (<code>Ctrl+F</code> on Windows), paste, Enter.</li>
+      <li>Nothing found? Long chats hide older messages. Scroll up, choose <b>Load earlier messages</b> if you see it, and search again. The date on the bookmark shows how far back to look.</li>
+    </ol>
+
+    <h2>Using this page</h2>
+    <ul class="steps">
+      <li><b>Search</b> looks in titles, takeaways, notes, quotes and projects.</li>
+      <li><b>Folders</b> on the left: create, rename, delete. Drag a card onto a folder to move it.</li>
+      <li><b>☆</b> stars a bookmark and keeps it on top.</li>
+      <li><b>⋯</b> holds move, reorder, note, edit and delete.</li>
+    </ul>
+  </section>
+
+  <section class="kb" id="v-kb" hidden>
+    <div class="kbtools"><input id="kbq" type="search" placeholder="Search the knowledge base…" aria-label="Search the knowledge base"></div>
+    <div id="kblist">
+      <h3>Basics</h3>
+      <details><summary>What does a bookmark save?</summary><div><p>Title (4 to 9 words), folder, a 1 to 2 line takeaway, 3 to 6 exact words from the message (the quote), the chat link, project, and the time. Claude fills all of it. You can add your own note on the card.</p></div></details>
+      <details><summary>Which message gets saved?</summary><div><p>The last real message before you typed the command, not the command itself. To save an older one, copy a line from it and add it on this page with + Add bookmark.</p></div></details>
+      <details><summary>Can I edit a bookmark?</summary><div><p>Yes. On this page: ⋯ → Edit, or + Note. Right after saving you can also say <code>move to &lt;folder&gt;</code> or <code>rename &lt;x&gt;</code> in the chat.</p></div></details>
+
+      <h3>Getting back</h3>
+      <details><summary>Why doesn't it scroll to the message for me?</summary><div><p>Bookmarks never reads your old chats. It gives you the link and the exact words, and you search for them.</p></div></details>
+      <details><summary>The search finds nothing</summary><div><p>The message may not be loaded yet. Scroll up, choose "Load earlier messages" if you see it, and search again. If the chat formats part of the quote as bold or code, try fewer words.</p></div></details>
+      <details><summary>A bookmark has no Open chat button</summary><div><p>Claude saved it without a chat link and said so at the time. Open the chat, copy its address, then ⋯ → Edit → Chat link.</p></div></details>
+
+      <h3>Setup and fixes</h3>
+      <details><summary>This page says "Offline"</summary><div><p>Open it on claude.ai while signed in. Bookmarks are stored in this page's own storage, which only loads there.</p></div></details>
+      <details><summary>The side pane is empty or out of date</summary><div><p>Press Refresh in the pane, or type <code>/bookmarks</code>. If it says "Not set up yet", type <code>bookmark this</code> once.</p></div></details>
+      <details><summary>Claude says the Artifact tool isn't available</summary><div><p>Saving needs Claude's Artifact tools. In Claude Code, sign in with a claude.ai account (<code>/login</code>).</p></div></details>
+      <details><summary>Where is my setting stored?</summary><div><p>Claude keeps the link to this page in <code>~/.claude/bookmarks.json</code>. If you delete that file, the next save finds your page again.</p></div></details>
+
+      <h3>Privacy</h3>
+      <details><summary>Who can see my bookmarks?</summary><div><p>This page is private to you unless you share it from its Share menu. The maker can't see your bookmarks and gets no usage data from the plugin.</p></div></details>
+      <details><summary>Does this page contact anyone else?</summary><div><p>It loads its fonts from Google Fonts. It sends nothing you saved.</p></div></details>
+    </div>
+    <p class="empty" id="kbnone" hidden>Nothing matches. Try fewer words.</p>
+  </section>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let rows = [], folderDocs = [], folder = "All", query = "", editId = null, confirmId = null, db = null, railMode = null, dragId = null, noteId = null;
+try { folder = localStorage.getItem("bm-folder") || "All"; } catch {}
+
+function toast(t){ const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
+async function copy(t, msg){ try { await navigator.clipboard.writeText(t); toast(msg); } catch { toast("Copy blocked. Select the text by hand."); } }
+const fmt = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString(undefined, {day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit"}); };
+const fid = n => "f-" + n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "f-x";
+const fOf = r => r.folder || "Unsorted";
+const STAR = "★ Starred";
+const inView = r => folder === "All" || (folder === STAR ? !!r.starred : fOf(r) === folder);
+const sortRows = a => a.slice().sort((x, y) => (y.starred ? 1 : 0) - (x.starred ? 1 : 0) || (x.order ?? Infinity) - (y.order ?? Infinity) || String(y.at || "").localeCompare(String(x.at || "")));
+function folderNames(){
+  const set = new Set(folderDocs.map(f => f.name)); rows.forEach(r => set.add(fOf(r)));
+  return [...set].sort((a, b) => a.localeCompare(b));
+}
+async function w(fn, ok){ if (!db) return toast("Not connected. Open on claude.ai while signed in."); try { await fn(); if (ok) toast(ok); } catch { toast("Couldn't save. You may only have view access."); } }
+
+function renderRail(names, counts){
+  $("#rail").innerHTML = [["All", rows.length], [STAR, rows.filter(r => r.starred).length], ...names.map(n => [n, counts[n] || 0])]
+    .map(([n,c]) => `<button type="button" data-f="${esc(n)}" aria-pressed="${n===folder}">${esc(n)} <small>${c}</small></button>`).join("");
+  const t = $("#railtools");
+  if (railMode === "new") t.innerHTML = `<input id="nf" placeholder="Folder name" maxlength="60"><button class="btn sm pri" data-r="newok">Create</button><button class="btn sm" data-r="cancel">Cancel</button>`;
+  else if (railMode === "rename") t.innerHTML = `<input id="nf" value="${esc(folder)}" maxlength="60"><button class="btn sm pri" data-r="renok">Rename</button><button class="btn sm" data-r="cancel">Cancel</button>`;
+  else if (railMode === "delete") t.innerHTML = `<button class="btn sm pri" data-r="delok">Delete "${esc(folder)}"? ${counts[folder] ? counts[folder] + " move to Unsorted" : ""}</button><button class="btn sm" data-r="cancel">Cancel</button>`;
+  else t.innerHTML = `<button class="btn sm" data-r="new">+ New folder</button>` + (folder !== "All" && folder !== "Unsorted" && folder !== STAR ? `<button class="btn sm" data-r="rename">Rename</button><button class="btn sm" data-r="delete">Delete</button>` : "");
+  if (railMode === "new" || railMode === "rename") setTimeout(() => $("#nf")?.focus(), 0);
+}
+
+function render(){
+  const counts = {}; rows.forEach(r => { counts[fOf(r)] = (counts[fOf(r)] || 0) + 1; });
+  const names = folderNames();
+  if (folder !== "All" && folder !== STAR && !names.includes(folder)) folder = "All";
+  renderRail(names, counts);
+  $("#folders").innerHTML = names.map(n => `<option value="${esc(n)}">`).join("");
+  const q = query.toLowerCase();
+  const shown = sortRows(rows).filter(r => inView(r) &&
+    (!q || [r.title, r.takeaway, r.note, r.quote, r.project, r.folder].join(" ").toLowerCase().includes(q)));
+  $("#count").textContent = `${shown.length} of ${rows.length} bookmark${rows.length === 1 ? "" : "s"}`;
+  if (!rows.length) { $("#list").innerHTML = `<div class="empty"><b>No bookmarks yet.</b><br>Type <code>bookmark this</code> in any chat, or use + Add bookmark.</div>`; return; }
+  if (!shown.length) { $("#list").innerHTML = `<div class="empty">${query ? `Nothing matches “${esc(query)}”.` : "This folder is empty. Drag a bookmark onto it, or use Move to."}</div>`; return; }
+  $("#list").innerHTML = shown.map((r, i) => `
+    <article class="card${r.starred ? " starred" : ""}" draggable="true" data-id="${esc(r.id)}">
+      <div class="meta"><span class="tag">${esc(fOf(r))}</span>${r.project ? `<span>${esc(r.project)}</span>` : ""}<span class="time">${esc(fmt(r.at))}</span><button class="star" data-a="star" data-id="${esc(r.id)}" aria-pressed="${!!r.starred}" aria-label="${r.starred ? "Unstar" : "Star"} bookmark" title="${r.starred ? "Unstar" : "Star"}">${r.starred ? "★" : "☆"}</button></div>
+      <h3>${esc(r.title)}</h3>
+      ${r.takeaway ? `<p class="take">${esc(r.takeaway)}</p>` : ""}
+      ${noteId === r.id ? `<div class="noteedit"><textarea id="ne" maxlength="2000" placeholder="Your note">${esc(r.note || "")}</textarea><div class="acts"><button class="btn sm pri" data-a="nsave" data-id="${esc(r.id)}">Save note</button><button class="btn sm" data-a="ncancel" data-id="${esc(r.id)}">Cancel</button></div></div>` : r.note ? `<p class="note"><b>Note</b>${esc(r.note)}</p>` : ""}
+      <div class="qrow">${r.quote ? `<p class="quote">“<span>${esc(r.quote)}</span>”</p>` : ""}
+      <div class="acts">
+        ${/^https:\/\//.test(r.link || "") ? `<a class="btn sm pri" data-a="go" data-id="${esc(r.id)}" href="${esc(r.link)}" target="_blank" rel="noopener">Open chat ↗</a>` : ""}${r.quote ? `<button class="btn sm" data-a="quote" data-id="${esc(r.id)}">Copy quote</button>` : ""}
+        <details class="more" ${confirmId === r.id ? "open" : ""}><summary class="btn sm" aria-label="More actions">⋯</summary><div class="menu">
+        <select class="move" data-id="${esc(r.id)}" aria-label="Move to folder"><option value="">Move to…</option>${names.filter(n => n !== fOf(r)).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}</select>
+        <div class="row"><button class="btn sm" data-a="up" data-id="${esc(r.id)}" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
+        <button class="btn sm" data-a="down" data-id="${esc(r.id)}" ${i === shown.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button></div>
+        <button class="btn sm" data-a="note" data-id="${esc(r.id)}">${r.note ? "Edit note" : "+ Note"}</button>
+        <button class="btn sm" data-a="edit" data-id="${esc(r.id)}">Edit</button>
+        ${confirmId === r.id ? `<button class="btn sm pri" data-a="del2" data-id="${esc(r.id)}">Delete for good?</button>` : `<button class="btn sm" data-a="del" data-id="${esc(r.id)}">Delete</button>`}
+        </div></details>
+      </div></div>
+    </article>`).join("");
+}
+
+// Reorder: write order = index for the visible list after moving id to position
+async function reorder(id, toIndex){
+  const list = sortRows(rows).filter(inView);
+  const from = list.findIndex(r => r.id === id); if (from < 0) return;
+  const [m] = list.splice(from, 1); list.splice(Math.max(0, Math.min(toIndex, list.length)), 0, m);
+  await w(async () => { for (let i = 0; i < list.length; i++) if (list[i].order !== i) await db.collection("bookmarks").doc(list[i].id).update({ order: i }); });
+}
+const moveTo = (id, f) => w(() => db.collection("bookmarks").doc(id).update({ folder: f }), `Moved to ${f}`);
+
+$("#rail").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; folder = b.dataset.f; railMode = null; try { localStorage.setItem("bm-folder", folder); } catch {} render(); });
+$("#rail").addEventListener("dragover", e => { const b = e.target.closest("button"); if (!b || !dragId || b.dataset.f === "All") return; e.preventDefault(); b.classList.add("drop"); });
+$("#rail").addEventListener("dragleave", e => e.target.closest("button")?.classList.remove("drop"));
+$("#rail").addEventListener("drop", e => { const b = e.target.closest("button"); if (!b || !dragId) return; e.preventDefault(); b.classList.remove("drop"); if (b.dataset.f === STAR) w(() => db.collection("bookmarks").doc(dragId).update({ starred: true }), "Starred ★"); else if (b.dataset.f !== "All") moveTo(dragId, b.dataset.f); dragId = null; });
+$("#railtools").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-r]"); if (!b) return; const r = b.dataset.r; const v = ($("#nf")?.value || "").trim();
+  if (["new","rename","delete"].includes(r)) { railMode = r; return render(); }
+  if (r === "cancel") { railMode = null; return render(); }
+  if (r === "newok") { if (!v) return; if (folderNames().includes(v)) { toast("That folder exists"); return; }
+    await w(() => db.collection("folders").doc(fid(v)).set({ name: v, created: new Date().toISOString() }), `Folder "${v}" created`); folder = v; railMode = null; return render(); }
+  if (r === "renok") { if (!v || v === folder) { railMode = null; return render(); } const old = folder;
+    await w(async () => { await db.collection("folders").doc(fid(v)).set({ name: v, created: new Date().toISOString() });
+      for (const x of rows.filter(x => fOf(x) === old)) await db.collection("bookmarks").doc(x.id).update({ folder: v });
+      if (folderDocs.some(f => f.name === old)) await db.collection("folders").doc(fid(old)).delete(); }, `Renamed to "${v}"`);
+    folder = v; railMode = null; return render(); }
+  if (r === "delok") { const old = folder;
+    await w(async () => { for (const x of rows.filter(x => fOf(x) === old)) await db.collection("bookmarks").doc(x.id).update({ folder: "Unsorted" });
+      if (folderDocs.some(f => f.name === old)) await db.collection("folders").doc(fid(old)).delete(); }, `Folder "${old}" deleted`);
+    folder = "All"; railMode = null; return render(); }
+});
+$("#railtools").addEventListener("keydown", e => { if (e.key === "Enter") $("#railtools button.pri")?.click(); if (e.key === "Escape") { railMode = null; render(); } });
+$("#q").addEventListener("input", e => { query = e.target.value; render(); });
+function openForm(r){ editId = r ? r.id : null; $("#form").hidden = false;
+  $("#f_title").value = r?.title || ""; $("#f_folder").value = r?.folder || (folder !== "All" ? folder : ""); $("#f_project").value = r?.project || "";
+  $("#f_take").value = r?.takeaway || ""; $("#f_note").value = r?.note || ""; $("#f_quote").value = r?.quote || ""; $("#f_link").value = r?.link || ""; $("#f_title").focus(); }
+$("#addBtn").addEventListener("click", () => openForm(null));
+$("#cancel").addEventListener("click", () => { $("#form").hidden = true; editId = null; });
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = { title: $("#f_title").value.trim(), folder: $("#f_folder").value.trim() || "Unsorted", project: $("#f_project").value.trim(),
+    takeaway: $("#f_take").value.trim(), note: $("#f_note").value.trim(), quote: $("#f_quote").value.trim().replace(/\s+/g," "), link: $("#f_link").value.trim() };
+  if (!data.title) return;
+  await w(async () => { if (editId) await db.collection("bookmarks").doc(editId).update(data);
+    else { data.at = new Date().toISOString(); data.source = "page"; await db.collection("bookmarks").add(data); }
+    $("#form").hidden = true; editId = null; }, "Saved");
+});
+$("#list").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const r = rows.find(x => x.id === b.dataset.id); if (!r) return;
+  const a = b.dataset.a;
+  const list = sortRows(rows).filter(inView); const i = list.findIndex(x => x.id === r.id);
+  if (a === "star") { w(() => db.collection("bookmarks").doc(r.id).update({ starred: !r.starred }), r.starred ? "Unstarred" : "Starred ★"); return; }
+  if (a === "quote") copy(r.quote, "Quote copied. In the chat, press Cmd+F or Ctrl+F and paste.");
+  if (a === "up") reorder(r.id, i - 1);
+  if (a === "down") reorder(r.id, i + 1);
+  if (a === "edit") openForm(r);
+  if (a === "note") { noteId = r.id; render(); setTimeout(() => $("#ne")?.focus(), 0); }
+  if (a === "ncancel") { noteId = null; render(); }
+  if (a === "nsave") { const v = ($("#ne")?.value || "").trim(); noteId = null; await w(() => db.collection("bookmarks").doc(r.id).update({ note: v }), "Note saved"); render(); }
+  if (a === "del") { confirmId = r.id; render(); }
+  if (a === "del2") { confirmId = null; w(() => db.collection("bookmarks").doc(r.id).delete(), "Deleted"); }
+});
+$("#list").addEventListener("click", e => { const g = e.target.closest("a[data-a=go]"); if (!g) return; const r = rows.find(x => x.id === g.dataset.id); if (r?.quote) { try { navigator.clipboard.writeText(r.quote); } catch {} toast("Quote copied. In the chat, press Cmd+F or Ctrl+F and paste."); } });
+$("#list").addEventListener("change", e => { const s = e.target.closest("select.move"); if (s && s.value) moveTo(s.dataset.id, s.value); });
+$("#list").addEventListener("dragstart", e => { const c = e.target.closest(".card"); if (!c) return; dragId = c.dataset.id; e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", dragId); } catch {} });
+$("#list").addEventListener("dragover", e => { const c = e.target.closest(".card"); if (!c || !dragId) return; e.preventDefault(); document.querySelectorAll(".dropline").forEach(x => x.classList.remove("dropline")); c.classList.add("dropline"); });
+$("#list").addEventListener("drop", e => { const c = e.target.closest(".card"); document.querySelectorAll(".dropline").forEach(x => x.classList.remove("dropline")); if (!c || !dragId) return; e.preventDefault();
+  const list = sortRows(rows).filter(inView); let to = list.findIndex(x => x.id === c.dataset.id); const from = list.findIndex(x => x.id === dragId);
+  if (from < to) to -= 1; if (from !== to + (from < to ? 0 : 0)) reorder(dragId, to); dragId = null; });
+$("#list").addEventListener("dragend", () => { dragId = null; document.querySelectorAll(".dropline,.drop").forEach(x => x.classList.remove("dropline","drop")); });
+
+render();
+(async () => {
+  const timer = setTimeout(() => { if (!db) $("#count").textContent = "Offline: open on claude.ai while signed in"; }, 10000);
+  try { db = await window.claude?.use?.("db"); } catch {}
+  if (!db) { clearTimeout(timer); $("#count").textContent = "Offline: open on claude.ai while signed in"; return; }
+  db.collection("bookmarks").limit(1000).onSnapshot(s => {
+    clearTimeout(timer); rows = s.docs.map(d => ({ id: d.id, ...d.data() })); render();
+  }, () => { clearTimeout(timer); $("#count").textContent = "Couldn't load bookmarks"; });
+  db.collection("folders").limit(500).onSnapshot(s => { folderDocs = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, () => {});
+})();
+}
+</script>
+<script>
+{
+const views = ["bookmarks", "start", "kb"];
+function show(v){
+  if (!views.includes(v)) v = "bookmarks";
+  views.forEach(x => { const el = document.getElementById("v-" + x); if (el) el.hidden = x !== v; });
+  document.querySelectorAll("#tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.v === v ? "page" : "false"));
+  document.getElementById("count").hidden = v !== "bookmarks";
+}
+const fromHash = () => (location.hash || "").slice(1);
+window.addEventListener("hashchange", () => { show(fromHash()); window.scrollTo(0, 0); });
+show(fromHash());
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button[data-copy]"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; } catch { b.textContent = "Select it by hand"; }
+  setTimeout(() => { b.textContent = "Copy"; }, 1600);
+});
+const kbq = document.getElementById("kbq");
+kbq.addEventListener("input", () => {
+  const q = kbq.value.trim().toLowerCase(); let any = false;
+  document.querySelectorAll("#kblist details").forEach(d => { const hit = !q || d.textContent.toLowerCase().includes(q); d.hidden = !hit; d.open = !!q && hit; if (hit) any = true; });
+  document.querySelectorAll("#kblist h3").forEach(h => { let n = h.nextElementSibling, vis = false; while (n && n.tagName === "DETAILS") { if (!n.hidden) vis = true; n = n.nextElementSibling; } h.hidden = !vis; });
+  document.getElementById("kbnone").hidden = any;
+});
+}
+</script>
