@@ -1,7 +1,7 @@
 {
   "name": "bookmarks",
   "displayName": "Bookmarks",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Save key moments in long Claude chats with a title, folder and exact quote, and find them again.",
   "author": { "name": "osos-dot" },
   "homepage": "https://github.com/osos-dot/bookmarks",

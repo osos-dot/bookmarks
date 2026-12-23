@@ -24,11 +24,11 @@ After saving, you can also say `move to <folder>` or `rename <new title>`. In Cl
 
 ### In Claude chats (no coding, no terminal)
 
-Add it on the website or in the desktop app.
+**Use a computer, not a phone.** Add it on the website or in the desktop app. We haven't tested it on phones.
 
 1. Open [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
-2. Click **Add**, then **Add marketplace**.
-3. Where it asks for a repository, paste `osos-dot/bookmarks` and confirm.
+2. Click the **Add** button next to the search box, then **Add marketplace**. Don't use the search box: it can't find Bookmarks yet.
+3. In the window that opens, paste `osos-dot/bookmarks` and confirm.
 4. Find **Bookmarks** in the plugin list, open it and click **Add**.
 5. Start a **new** chat and ask Claude anything.
 6. Type `bookmark this`. The first time, Claude creates your private bookmarks page. If it asks for permission, allow it.
@@ -37,6 +37,7 @@ Then try `show my bookmarks`, and `go to` plus a word from the title.
 
 | If this happens | Do this |
 |---|---|
+| "No results match" | You pasted into the search box. Clear it, then click **Add**, **Add marketplace**, and paste there |
 | Nothing special happens when you type `bookmark this` | Type `/`, choose **bookmark** from the Bookmarks plugin, and send |
 | Claude says it can't make or save to the page | Turn on code execution and file creation in **Settings > Capabilities**, then start a new chat |
 | Claude asks for the chat's address | Copy it from your browser's address bar and paste it. Claude often can't see it by itself |
