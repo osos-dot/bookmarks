@@ -20,9 +20,11 @@ After saving, you can also say `move to <folder>` or `rename <new title>`. In Cl
 
 ## Install
 
+**Before you start: you need a paid Claude plan** (Pro, Max, Team or Enterprise). The bookmarks page can't save on a free plan.
+
 ### In Claude chats (no coding, no terminal)
 
-You need a paid Claude plan. Add it on the website or in the desktop app.
+Add it on the website or in the desktop app.
 
 1. Open [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
 2. Click **Add**, then **Add marketplace**.
@@ -50,7 +52,7 @@ Otherwise, inside Claude Code, type:
 /plugin install bookmarks --marketplace osos-dot/bookmarks
 ```
 
-You need Claude Code 2.1.287 or later (`claude --version`), signed in with a claude.ai account on a paid plan (`/login`). Older versions than 2.1.339 ask you to confirm and choose a scope: pick **Install for you (user scope)**. If it says to reload, type `/reload-plugins`.
+You need Claude Code 2.1.287 or later (`claude --version`), signed in with your claude.ai account (`/login`). Older versions than 2.1.339 ask you to confirm and choose a scope: pick **Install for you (user scope)**. If it says to reload, type `/reload-plugins`.
 
 You also get a side pane with your list. Open it with `/bookmarks`.
 
